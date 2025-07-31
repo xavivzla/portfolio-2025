@@ -1,0 +1,92 @@
+---
+import ProjectCard from './ProjectCard.astro';
+
+// Datos de proyectos basados en Daybreak Studio
+const projects = [
+  {
+    title: "Adaline Brand Case Study",
+    description: "Drawing from biophilic spaces, Adaline's identity cultivates a grounded presence within the practice of prompt engineering. Embracing the organic and winding paths of invention, typography, color, and art direction combine to invite creativity and encourage thoughtful exploration.",
+    date: "July 21, 2025",
+    tags: ["Branding", "Identity"],
+    featured: true,
+    link: "/projects/adaline"
+  },
+  {
+    title: "Dropbox Brand Guidelines",
+    description: "Through interactive play and artful detail, we made a vibrant new world for the Dropbox brand. A place where the type dances, colours hum, and illustrations wink.",
+    date: "January 16, 2025",
+    tags: ["Web Design", "Interactive"],
+    link: "/projects/dropbox"
+  },
+  {
+    title: "Uniswap x KidSuper",
+    description: "With our mates at Uniswap and KidSuper, everything is game. This collaboration was ultimately forged in a shared belief of trying new things.",
+    date: "August 5, 2024",
+    tags: ["3D", "Motion"],
+    link: "/projects/uniswap"
+  },
+  {
+    title: "Dropbox x McLaren F1",
+    description: "We built a site that keeps pace with the story it tells: where every decision matters and every millisecond counts. Here, Dropbox Dash becomes the teammate behind the scenes.",
+    date: "July 7, 2025",
+    tags: ["Web Development", "Performance"],
+    link: "/projects/mclaren"
+  },
+  {
+    title: "CTG x Adidas",
+    description: "As part of Crypto: The Game's highly anticipated second season, we partnered up with Adidas to put a twist on the staple tracksuit from the iconic German sportswear brand.",
+    date: "May 14, 2024",
+    tags: ["NFT", "Gaming"],
+    link: "/projects/ctg-adidas"
+  },
+  {
+    title: "Superpower.com",
+    description: "The making of superpower.com was as much about restraint as it was about creative indulgence. A website experience that embodies their mission to transform healthcare.",
+    date: "December 4, 2024",
+    tags: ["Healthcare", "UX"],
+    link: "/projects/superpower"
+  }
+];
+---
+
+<section class="py-20 px-6">
+  <div class="max-w-7xl mx-auto">
+    <!-- Section Header -->
+    <div class="mb-16 text-center">
+      <h2 class="text-4xl md:text-6xl font-light tracking-tight mb-6">
+        Selected Work
+      </h2>
+      <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+        A collection of our recent projects spanning digital experiences, 
+        brand identity, and creative technology.
+      </p>
+    </div>
+    
+    <!-- Projects Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+      {projects.map((project) => (
+        <ProjectCard
+          title={project.title}
+          description={project.description}
+          date={project.date}
+          tags={project.tags}
+          featured={project.featured}
+          link={project.link}
+        />
+      ))}
+    </div>
+    
+    <!-- View All Link -->
+    <div class="text-center mt-16">
+      <a 
+        href="/work" 
+        class="inline-flex items-center text-lg hover:text-gray-300 transition-colors group"
+      >
+        View All Projects
+        <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

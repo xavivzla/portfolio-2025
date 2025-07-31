@@ -1,0 +1,237 @@
+---
+import Layout from '../components/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Writing - Daybreak Studio">
+  <Navigation />
+  
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="py-20 px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-5xl md:text-7xl font-light tracking-tight mb-8">
+          Writing
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-400 leading-relaxed">
+          Thoughts on design, technology, and the creative process. 
+          Insights from our journey building digital experiences.
+        </p>
+      </div>
+    </section>
+    
+    <!-- Articles Grid -->
+    <section class="py-20 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+          <!-- Article 1 -->
+          <article class="group cursor-pointer">
+            <div class="aspect-video bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl mb-6 overflow-hidden">
+              <div class="w-full h-full bg-black bg-opacity-20 flex items-center justify-center">
+                <svg class="w-16 h-16 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center text-sm text-gray-500">
+                <span>Design Process</span>
+                <span class="mx-2">•</span>
+                <span>Dec 15, 2024</span>
+              </div>
+              <h3 class="text-xl font-medium group-hover:text-gray-300 transition-colors">
+                The Art of Minimalist Design: Less is More
+              </h3>
+              <p class="text-gray-400 leading-relaxed">
+                Exploring how minimalist design principles can create more impactful 
+                and memorable user experiences in digital products.
+              </p>
+              <div class="flex items-center text-sm text-gray-500 pt-2">
+                <span>5 min read</span>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Article 2 -->
+          <article class="group cursor-pointer">
+            <div class="aspect-video bg-gradient-to-br from-blue-600 to-cyan-600 rounded-2xl mb-6 overflow-hidden">
+              <div class="w-full h-full bg-black bg-opacity-20 flex items-center justify-center">
+                <svg class="w-16 h-16 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center text-sm text-gray-500">
+                <span>Technology</span>
+                <span class="mx-2">•</span>
+                <span>Dec 10, 2024</span>
+              </div>
+              <h3 class="text-xl font-medium group-hover:text-gray-300 transition-colors">
+                Building for Performance: Web Optimization Strategies
+              </h3>
+              <p class="text-gray-400 leading-relaxed">
+                A deep dive into modern web performance optimization techniques 
+                that can dramatically improve user experience and engagement.
+              </p>
+              <div class="flex items-center text-sm text-gray-500 pt-2">
+                <span>8 min read</span>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Article 3 -->
+          <article class="group cursor-pointer">
+            <div class="aspect-video bg-gradient-to-br from-green-600 to-emerald-600 rounded-2xl mb-6 overflow-hidden">
+              <div class="w-full h-full bg-black bg-opacity-20 flex items-center justify-center">
+                <svg class="w-16 h-16 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center text-sm text-gray-500">
+                <span>Team & Culture</span>
+                <span class="mx-2">•</span>
+                <span>Dec 5, 2024</span>
+              </div>
+              <h3 class="text-xl font-medium group-hover:text-gray-300 transition-colors">
+                Building a Creative Culture: Lessons from Our Studio
+              </h3>
+              <p class="text-gray-400 leading-relaxed">
+                How we've cultivated an environment that fosters creativity, 
+                collaboration, and continuous learning in our design studio.
+              </p>
+              <div class="flex items-center text-sm text-gray-500 pt-2">
+                <span>6 min read</span>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Article 4 -->
+          <article class="group cursor-pointer">
+            <div class="aspect-video bg-gradient-to-br from-orange-600 to-red-600 rounded-2xl mb-6 overflow-hidden">
+              <div class="w-full h-full bg-black bg-opacity-20 flex items-center justify-center">
+                <svg class="w-16 h-16 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center text-sm text-gray-500">
+                <span>Branding</span>
+                <span class="mx-2">•</span>
+                <span>Nov 28, 2024</span>
+              </div>
+              <h3 class="text-xl font-medium group-hover:text-gray-300 transition-colors">
+                The Psychology of Color in Brand Identity
+              </h3>
+              <p class="text-gray-400 leading-relaxed">
+                Understanding how color choices influence perception and emotion 
+                in brand design, with practical applications and case studies.
+              </p>
+              <div class="flex items-center text-sm text-gray-500 pt-2">
+                <span>7 min read</span>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Article 5 -->
+          <article class="group cursor-pointer">
+            <div class="aspect-video bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl mb-6 overflow-hidden">
+              <div class="w-full h-full bg-black bg-opacity-20 flex items-center justify-center">
+                <svg class="w-16 h-16 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a1 1 0 001-1V4a1 1 0 00-1-1H8a1 1 0 00-1 1v16a1 1 0 001 1z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center text-sm text-gray-500">
+                <span>Mobile Design</span>
+                <span class="mx-2">•</span>
+                <span>Nov 20, 2024</span>
+              </div>
+              <h3 class="text-xl font-medium group-hover:text-gray-300 transition-colors">
+                Mobile-First Design: Rethinking User Experience
+              </h3>
+              <p class="text-gray-400 leading-relaxed">
+                Why starting with mobile constraints leads to better overall 
+                design decisions and more intuitive user experiences.
+              </p>
+              <div class="flex items-center text-sm text-gray-500 pt-2">
+                <span>4 min read</span>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Article 6 -->
+          <article class="group cursor-pointer">
+            <div class="aspect-video bg-gradient-to-br from-pink-600 to-rose-600 rounded-2xl mb-6 overflow-hidden">
+              <div class="w-full h-full bg-black bg-opacity-20 flex items-center justify-center">
+                <svg class="w-16 h-16 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center text-sm text-gray-500">
+                <span>Creative Process</span>
+                <span class="mx-2">•</span>
+                <span>Nov 15, 2024</span>
+              </div>
+              <h3 class="text-xl font-medium group-hover:text-gray-300 transition-colors">
+                From Concept to Creation: Our Design Methodology
+              </h3>
+              <p class="text-gray-400 leading-relaxed">
+                A behind-the-scenes look at our creative process, from initial 
+                ideation through final implementation and iteration.
+              </p>
+              <div class="flex items-center text-sm text-gray-500 pt-2">
+                <span>9 min read</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        
+        <!-- Load More -->
+        <div class="text-center mt-16">
+          <button class="px-8 py-4 border border-gray-700 text-gray-300 rounded-full hover:border-gray-500 hover:text-white transition-all duration-300">
+            Load More Articles
+          </button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Newsletter Section -->
+    <section class="py-20 px-6 bg-gray-900">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-light mb-6">
+          Stay Updated
+        </h2>
+        <p class="text-lg text-gray-400 mb-8">
+          Subscribe to our newsletter for the latest insights on design, 
+          technology, and creative thinking.
+        </p>
+        <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+          <input 
+            type="email" 
+            placeholder="Enter your email" 
+            class="flex-1 px-6 py-4 bg-black border border-gray-700 rounded-full text-white placeholder-gray-500 focus:outline-none focus:border-gray-500 transition-colors"
+          >
+          <button 
+            type="submit" 
+            class="px-8 py-4 bg-white text-black font-medium rounded-full hover:bg-gray-200 transition-all duration-300 transform hover:scale-105"
+          >
+            Subscribe
+          </button>
+        </form>
+        <p class="text-sm text-gray-500 mt-4">
+          No spam, unsubscribe at any time.
+        </p>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</Layout>

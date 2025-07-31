@@ -1,0 +1,151 @@
+---
+
+---
+
+<nav class="pointer-events-auto z-[40] flex w-screen justify-center">
+  <div
+    class="rounded-[30px] p-[4px] mt-4 flex justify-center overflow-hidden border-[1px] border-neutral-300/25 bg-neutral-50 shadow-lg shadow-neutral-500/5 backdrop-blur-3xl"
+  >
+    <div class="items relative space-x-1 md:flex">
+      <button
+        id="mobile-theme-toggle"
+        class="flex px-3 py-3 items-center cursor-pointer text-gray-600 hover:text-gray-900 transition-colors font-medium"
+      >
+        <svg
+          id="mobile-sun-icon"
+          class="w-4 h-4 hidden"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+          ></path>
+        </svg>
+        <svg
+          id="mobile-moon-icon"
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+          ></path>
+        </svg>
+      </button>
+      <a class="rounded-[30px] group focus:outline-none" href="/"
+        ><h1
+          class="relative px-3 py-3 text-xs font-normal text-neutral-500 group-hover:text-neutral-700"
+        >
+          <span class="relative z-10">Inicio</span>
+        </h1></a
+      >
+
+      <a class="rounded-[30px] group focus:outline-none" href="/services"
+        ><h1
+          class="relative px-3 py-3 text-xs font-normal text-neutral-500 group-hover:text-neutral-700"
+        >
+          <span class="relative z-10">Services</span>
+        </h1></a
+      ><a class="rounded-[30px] group focus:outline-none" href="/work"
+        ><h1
+          class="relative px-3 py-3 text-xs font-normal text-neutral-500 group-hover:text-neutral-700"
+        >
+          <span class="relative z-10">Work</span>
+        </h1></a
+      ><a class="rounded-[30px] group focus:outline-none" href="/writing"
+        ><h1
+          class="relative px-3 py-3 text-xs font-normal text-neutral-500 group-hover:text-neutral-700"
+        >
+          <span class="relative z-10">Writing</span>
+        </h1></a
+      ><a class="rounded-[30px] group focus:outline-none" href="/about"
+        ><h1
+          class="relative px-3 py-3 text-xs font-normal text-neutral-500 group-hover:text-neutral-700"
+        >
+          <span class="relative z-10">About</span>
+        </h1></a
+      ><a class="rounded-[30px] group focus:outline-none" href="/contact"
+        ><h1
+          class="relative px-3 py-3 text-xs font-normal text-neutral-500 group-hover:text-neutral-700"
+        >
+          <span class="relative z-10">Contact</span>
+        </h1></a
+      >
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Mobile menu toggle
+  const mobileMenuButton = document.getElementById("mobile-menu-button");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  mobileMenuButton?.addEventListener("click", () => {
+    mobileMenu?.classList.toggle("hidden");
+  });
+
+  // Theme toggle functionality
+  const themeToggle = document.getElementById("theme-toggle");
+  const mobileThemeToggle = document.getElementById("mobile-theme-toggle");
+  const sunIcon = document.getElementById("sun-icon");
+  const moonIcon = document.getElementById("moon-icon");
+  const mobileSunIcon = document.getElementById("mobile-sun-icon");
+  const mobileMoonIcon = document.getElementById("mobile-moon-icon");
+  const mobileThemeText = document.getElementById("mobile-theme-text");
+
+  // Check for saved theme preference or default to light
+  const currentTheme = localStorage.getItem("theme") || "light";
+
+  // Apply theme on page load
+  if (currentTheme === "dark") {
+    document.documentElement.classList.add("dark");
+    updateThemeIcons(false);
+  } else {
+    document.documentElement.classList.remove("dark");
+    updateThemeIcons(true);
+  }
+
+  function updateThemeIcons(isLight: boolean) {
+    if (isLight) {
+      sunIcon?.classList.add("hidden");
+      moonIcon?.classList.remove("hidden");
+      mobileSunIcon?.classList.add("hidden");
+      mobileMoonIcon?.classList.remove("hidden");
+      if (mobileThemeText) mobileThemeText.textContent = "Dark Mode";
+    } else {
+      sunIcon?.classList.remove("hidden");
+      moonIcon?.classList.add("hidden");
+      mobileSunIcon?.classList.remove("hidden");
+      mobileMoonIcon?.classList.add("hidden");
+      if (mobileThemeText) mobileThemeText.textContent = "Light Mode";
+    }
+  }
+
+  function toggleTheme() {
+    const isCurrentlyDark = document.documentElement.classList.contains("dark");
+
+    if (isCurrentlyDark) {
+      // Switch to light
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+      updateThemeIcons(true);
+    } else {
+      // Switch to dark
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+      updateThemeIcons(false);
+    }
+  }
+
+  // Add event listeners to both theme toggle buttons
+  themeToggle?.addEventListener("click", toggleTheme);
+  mobileThemeToggle?.addEventListener("click", toggleTheme);
+</script>

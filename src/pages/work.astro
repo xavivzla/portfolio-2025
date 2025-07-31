@@ -1,0 +1,129 @@
+---
+import Layout from '../components/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Footer from '../components/Footer.astro';
+
+// Datos expandidos de proyectos
+const allProjects = [
+  {
+    title: "Adaline Brand Case Study",
+    description: "Drawing from biophilic spaces, Adaline's identity cultivates a grounded presence within the practice of prompt engineering. Embracing the organic and winding paths of invention, typography, color, and art direction combine to invite creativity and encourage thoughtful exploration.",
+    date: "July 21, 2025",
+    tags: ["Branding", "Identity"],
+    featured: true,
+    link: "/projects/adaline"
+  },
+  {
+    title: "Dropbox Brand Guidelines",
+    description: "Through interactive play and artful detail, we made a vibrant new world for the Dropbox brand. A place where the type dances, colours hum, and illustrations wink.",
+    date: "January 16, 2025",
+    tags: ["Web Design", "Interactive"],
+    link: "/projects/dropbox"
+  },
+  {
+    title: "Uniswap x KidSuper",
+    description: "With our mates at Uniswap and KidSuper, everything is game. This collaboration was ultimately forged in a shared belief of trying new things.",
+    date: "August 5, 2024",
+    tags: ["3D", "Motion"],
+    link: "/projects/uniswap"
+  },
+  {
+    title: "Dropbox x McLaren F1",
+    description: "We built a site that keeps pace with the story it tells: where every decision matters and every millisecond counts. Here, Dropbox Dash becomes the teammate behind the scenes.",
+    date: "July 7, 2025",
+    tags: ["Web Development", "Performance"],
+    link: "/projects/mclaren"
+  },
+  {
+    title: "CTG x Adidas",
+    description: "As part of Crypto: The Game's highly anticipated second season, we partnered up with Adidas to put a twist on the staple tracksuit from the iconic German sportswear brand.",
+    date: "May 14, 2024",
+    tags: ["NFT", "Gaming"],
+    link: "/projects/ctg-adidas"
+  },
+  {
+    title: "Superpower.com",
+    description: "The making of superpower.com was as much about restraint as it was about creative indulgence. A website experience that embodies their mission to transform healthcare.",
+    date: "December 4, 2024",
+    tags: ["Healthcare", "UX"],
+    link: "/projects/superpower"
+  },
+  {
+    title: "Toronto Tech Week 2025",
+    description: "To celebrate Toronto Tech Week's return this year, we built out an interactive playground for the city to see itself and its future. Take the 501 streetcar and make your way over to a weeklong collection of events.",
+    date: "February 18, 2025",
+    tags: ["Event", "Interactive"],
+    link: "/projects/toronto-tech"
+  },
+  {
+    title: "Daybreak Country Club",
+    description: "Game on! To gear up for our third-year anniversary, we reimagined Daybreak Studio as a country club in its hayday. This exclusive drop for our team and friends of the studio is brought to life on a specially curated microsite.",
+    date: "March 31, 2024",
+    tags: ["Branding", "Web Design"],
+    link: "/projects/country-club"
+  }
+];
+---
+
+<Layout title="Work - Daybreak Studio">
+  <Navigation />
+  
+  <main class="pt-20">
+    <!-- Page Header -->
+    <section class="py-20 px-6">
+      <div class="max-w-7xl mx-auto text-center">
+        <h1 class="text-5xl md:text-7xl font-light tracking-tight mb-6">
+          Our Work
+        </h1>
+        <p class="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto">
+          A comprehensive collection of our creative projects spanning digital experiences, 
+          brand identity, interactive design, and innovative technology solutions.
+        </p>
+      </div>
+    </section>
+    
+    <!-- Filter Tags -->
+    <section class="px-6 mb-12">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-wrap justify-center gap-4">
+          <button class="px-6 py-2 bg-white text-black rounded-full text-sm font-medium hover:bg-gray-200 transition-colors">
+            All
+          </button>
+          <button class="px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors">
+            Branding
+          </button>
+          <button class="px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors">
+            Web Design
+          </button>
+          <button class="px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors">
+            Interactive
+          </button>
+          <button class="px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors">
+            3D & Motion
+          </button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Projects Grid -->
+    <section class="px-6 pb-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+          {allProjects.map((project) => (
+            <ProjectCard
+              title={project.title}
+              description={project.description}
+              date={project.date}
+              tags={project.tags}
+              featured={project.featured}
+              link={project.link}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</Layout>
