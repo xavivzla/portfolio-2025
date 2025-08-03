@@ -1,10 +1,18 @@
 ---
+import {
+  getTranslations,
+  getLocalizedPath,
+} from "../i18n/utils";
 
+// Detect locale from Astro URL
+const currentLocale = Astro.url.pathname.startsWith('/en') ? 'en' : 'es';
+console.log("Current locale from URL:", currentLocale, "URL:", Astro.url.pathname);
+const t = getTranslations(currentLocale);
 ---
 
-<nav class="pointer-events-auto z-[40] flex w-screen justify-center">
+<nav class="pointer-events-auto z-[40] flex w-screen justify-center relative">
   <div
-    class="rounded-[30px] p-[4px] mt-4 flex justify-center overflow-hidden border-[1px] border-neutral-300/25 dark:border-neutral-700/25 bg-neutral-50 dark:bg-neutral-900 shadow-lg shadow-neutral-500/5 dark:shadow-neutral-900/20 backdrop-blur-3xl"
+    class="rounded-[30px] p-[4px] mt-4 flex justify-center border-[1px] border-neutral-300/25 dark:border-neutral-700/25 bg-neutral-50 dark:bg-neutral-900 shadow-lg shadow-neutral-500/5 dark:shadow-neutral-900/20 backdrop-blur-3xl"
   >
     <div class="items relative space-x-1 md:flex">
       <button
@@ -40,39 +48,137 @@
           ></path>
         </svg>
       </button>
-      <a class="rounded-[30px] group focus:outline-none" href="/"
+      <a
+        class="rounded-[30px] group focus:outline-none"
+        href={getLocalizedPath("/", currentLocale)}
         ><h1
           class="relative px-3 py-3 text-xs font-normal text-neutral-500 dark:text-neutral-400 group-hover:text-purple-600 dark:group-hover:text-purple-400"
         >
-          <span class="relative z-10">Inicio</span>
+          <span class="relative z-10">{t.nav.home}</span>
         </h1></a
       >
-      <a class="rounded-[30px] group focus:outline-none" href="/work"
+      <a
+        class="rounded-[30px] group focus:outline-none"
+        href={getLocalizedPath("/work", currentLocale)}
         ><h1
           class="relative px-3 py-3 text-xs font-normal text-neutral-500 dark:text-neutral-400 group-hover:text-purple-600 dark:group-hover:text-purple-400"
         >
-          <span class="relative z-10">Proyectos</span>
+          <span class="relative z-10">{t.nav.work}</span>
         </h1></a
       >
-      <a class="rounded-[30px] group focus:outline-none" href="/services"
+      <a
+        class="rounded-[30px] group focus:outline-none"
+        href={getLocalizedPath("/services", currentLocale)}
         ><h1
           class="relative px-3 py-3 text-xs font-normal text-neutral-500 dark:text-neutral-400 group-hover:text-purple-600 dark:group-hover:text-purple-400"
         >
-          <span class="relative z-10">Servicios</span>
+          <span class="relative z-10">{t.nav.services}</span>
         </h1></a
       >
-      <a class="rounded-[30px] group focus:outline-none" href="/contact"
+      <a
+        class="rounded-[30px] group focus:outline-none"
+        href={getLocalizedPath("/about", currentLocale)}
         ><h1
           class="relative px-3 py-3 text-xs font-normal text-neutral-500 dark:text-neutral-400 group-hover:text-purple-600 dark:group-hover:text-purple-400"
         >
-          <span class="relative z-10">Contacto</span>
+          <span class="relative z-10">{t.nav.about}</span>
         </h1></a
       >
+
+      <!-- Language Selector -->
+      <div class="relative group">
+        <button
+          id="language-toggle"
+          class="flex px-3 py-3 items-center cursor-pointer text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors font-medium rounded-[30px]"
+        >
+          <svg
+            class="w-4 h-4 mr-1"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"
+            ></path>
+          </svg>
+          <span class="text-xs uppercase">{currentLocale}</span>
+          <svg
+            class="w-3 h-3 ml-1"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+
+        <div
+          id="language-menu"
+          class="absolute top-full right-0 mt-2 w-32 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible transition-all duration-200 z-[9999]"
+          style="display: none; position: absolute; background-color: white; box-shadow: 0 10px 25px rgba(0,0,0,0.1);"
+        >
+          <button
+            data-locale="es"
+            class="language-option w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-t-lg flex items-center"
+          >
+            <span class="mr-2">🇪🇸</span>
+            Español
+          </button>
+          <button
+            data-locale="en"
+            class="language-option w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-b-lg flex items-center"
+          >
+            <span class="mr-2">🇺🇸</span>
+            English
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </nav>
 
-<script is:inline>
+<script>
+  // Simple language switching function
+  function switchLanguage(locale) {
+    console.log("Switching to locale:", locale);
+
+    // Save to localStorage
+    localStorage.setItem("locale", locale);
+
+    // Get current path
+    const currentPath = window.location.pathname;
+    let newPath = currentPath;
+
+    // Remove existing locale prefix
+    if (currentPath.startsWith("/en")) {
+      newPath = currentPath.replace("/en", "") || "/";
+    }
+
+    // Add new locale prefix if English
+    if (locale === "en") {
+      newPath = "/en" + newPath;
+    }
+
+    console.log("Redirecting to:", newPath);
+    window.location.href = newPath;
+  }
+
+  // Get current locale from URL or localStorage
+  function getCurrentLocaleSimple() {
+    const path = window.location.pathname;
+    if (path.startsWith("/en")) {
+      return "en";
+    }
+    return "es";
+  }
+
   // Mobile menu toggle
   const mobileMenuButton = document.getElementById("mobile-menu-button");
   const mobileMenu = document.getElementById("mobile-menu");
@@ -82,7 +188,7 @@
   });
 
   // Wait for DOM to be fully loaded
-  document.addEventListener('DOMContentLoaded', function() {
+  document.addEventListener("DOMContentLoaded", function () {
     // Get theme toggle elements
     const mobileThemeToggle = document.getElementById("mobile-theme-toggle");
     const mobileSunIcon = document.getElementById("mobile-sun-icon");
@@ -105,16 +211,76 @@
     }
 
     function toggleTheme() {
-      const isCurrentlyDark = document.documentElement.classList.contains("dark");
-      
+      const isCurrentlyDark =
+        document.documentElement.classList.contains("dark");
+
       // Toggle the dark class - localStorage is handled by Layout.astro
       document.documentElement.classList.toggle("dark");
-      
+
       // Update icons based on new state (opposite of what it was)
       updateThemeIcons(isCurrentlyDark); // If was dark, now is light (true)
     }
 
     // Add event listener to mobile theme toggle button
     mobileThemeToggle?.addEventListener("click", toggleTheme);
+
+    // Language selector functionality
+    const languageToggle = document.getElementById("language-toggle");
+    const languageMenu = document.getElementById("language-menu");
+    const languageOptions = document.querySelectorAll(".language-option");
+
+    // Toggle language menu on click
+    languageToggle?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (languageMenu) {
+        const isHidden =
+          languageMenu.style.display === "none" ||
+          languageMenu.style.display === "";
+
+        if (isHidden) {
+          languageMenu.style.display = "block";
+          languageMenu.classList.remove("opacity-0", "invisible");
+        } else {
+          languageMenu.style.display = "none";
+          languageMenu.classList.add("opacity-0", "invisible");
+        }
+      }
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener("click", () => {
+      if (languageMenu) {
+        languageMenu.style.display = "none";
+        languageMenu.classList.add("opacity-0", "invisible");
+      }
+    });
+
+    // Handle language option clicks
+    languageOptions.forEach((option) => {
+      option.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const locale = e.currentTarget.getAttribute("data-locale");
+        console.log("Language option clicked:", locale);
+        if (locale && (locale === "es" || locale === "en")) {
+          console.log("Calling switchLanguage with:", locale);
+          switchLanguage(locale);
+        }
+      });
+    });
+
+    // Highlight current language
+    const currentLocale = getCurrentLocaleSimple();
+    languageOptions.forEach((option) => {
+      const locale = option.getAttribute("data-locale");
+      if (locale === currentLocale) {
+        option.classList.add(
+          "bg-purple-100",
+          "dark:bg-purple-900",
+          "text-purple-700",
+          "dark:text-purple-300",
+        );
+      }
+    });
   });
 </script>

@@ -1,0 +1,60 @@
+---
+import Layout from '../../components/Layout.astro';
+import Navigation from '../../components/Navigation.astro';
+import Footer from '../../components/Footer.astro';
+import { getTranslations } from '../../i18n/utils';
+
+const t = getTranslations('en');
+---
+
+<Layout 
+  title="Services - Daybreak Studio"
+>
+  <Navigation />
+
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="py-20 px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-5xl md:text-7xl font-light tracking-tight mb-8">
+          Services
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-400 leading-relaxed">
+          We offer comprehensive digital solutions tailored to your business needs,
+          from strategy to execution.
+        </p>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-20 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="p-8 bg-gray-900 rounded-2xl">
+            <h3 class="text-2xl font-light mb-4">Web Development</h3>
+            <p class="text-gray-400 leading-relaxed">
+              Custom websites and web applications built with modern technologies
+              and best practices.
+            </p>
+          </div>
+          <div class="p-8 bg-gray-900 rounded-2xl">
+            <h3 class="text-2xl font-light mb-4">UI/UX Design</h3>
+            <p class="text-gray-400 leading-relaxed">
+              User-centered design solutions that create intuitive and engaging
+              digital experiences.
+            </p>
+          </div>
+          <div class="p-8 bg-gray-900 rounded-2xl">
+            <h3 class="text-2xl font-light mb-4">Brand Strategy</h3>
+            <p class="text-gray-400 leading-relaxed">
+              Comprehensive brand development and strategic positioning to help
+              your business stand out.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

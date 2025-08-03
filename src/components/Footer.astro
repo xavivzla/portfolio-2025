@@ -1,5 +1,9 @@
 ---
+import { getTranslations, getLocalizedPath } from '../i18n/utils';
 
+// Detect locale from Astro URL
+const currentLocale = Astro.url.pathname.startsWith('/en') ? 'en' : 'es';
+const t = getTranslations(currentLocale);
 ---
 
 <script>
@@ -87,9 +91,6 @@
     // Footer sections staggered animation
     const footerSections = [
       '[data-animate="studio-info"]',
-      '[data-animate="navigation"]',
-      '[data-animate="services"]',
-      '[data-animate="quick-contact"]',
     ];
 
     footerSections.forEach((selector, index) => {
@@ -109,7 +110,7 @@
 
     // Contact cards hover animations
     const contactCards = document.querySelectorAll(
-      '[data-animate="studio-info"] .group, [data-animate="quick-contact"] .group',
+      '[data-animate="studio-info"] .group',
     );
 
     contactCards.forEach((card) => {
@@ -151,33 +152,22 @@
       });
     });
 
-    // Navigation links animation with stagger
-    gsap.from('[data-animate="navigation"] li', {
-      opacity: 0,
-      x: -30,
-      duration: 0.6,
-      ease: "power2.out",
-      stagger: 0.1,
-      scrollTrigger: {
-        trigger: '[data-animate="navigation"]',
-        start: "top 85%",
-        toggleActions: "play none none reverse",
-      },
-    });
-
-    // Services links animation with stagger
-    gsap.from('[data-animate="services"] li', {
-      opacity: 0,
-      x: -30,
-      duration: 0.6,
-      ease: "power2.out",
-      stagger: 0.1,
-      scrollTrigger: {
-        trigger: '[data-animate="services"]',
-        start: "top 85%",
-        toggleActions: "play none none reverse",
-      },
-    });
+    // Services links animation with stagger (removed - elements don't exist)
+    // Navigation links animation with stagger (removed - elements don't exist)
+    
+    // Placeholder for future navigation/services animations
+     // gsap.from('[data-animate="services"] li', {
+     //   opacity: 0,
+     //   x: -30,
+     //   duration: 0.6,
+     //   ease: "power2.out",
+     //   stagger: 0.1,
+     //   scrollTrigger: {
+     //     trigger: '[data-animate="services"]',
+     //     start: "top 85%",
+     //     toggleActions: "play none none reverse",
+     //   },
+     // });
 
     // Bottom footer animation
     gsap.from('[data-animate="bottom-footer"]', {
@@ -329,19 +319,19 @@
             stroke-width="2"
             d="M13 10V3L4 14h7v7l9-11h-7z"></path>
         </svg>
-        <span class="text-sm font-medium text-blue-300">Stay Updated</span>
+        <span class="text-sm font-medium text-blue-300">{t.footer.newsletter.badge}</span>
       </div>
 
       <h2 class="text-4xl md:text-5xl font-light mb-6 text-white">
-        Let's create something
+        {t.footer.newsletter.title}
         <span
           class="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400"
-          >extraordinary together</span
+          >extraordinario juntos</span
         >
       </h2>
 
       <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-        Get insights, updates, and exclusive content delivered to your inbox.
+        {t.footer.newsletter.subtitle}
       </p>
 
       <!-- Newsletter Form -->
@@ -350,18 +340,18 @@
       >
         <input
           type="email"
-          placeholder="Enter your email"
+          placeholder={t.footer.newsletter.email_placeholder}
           class="flex-1 px-6 py-4 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400/50 focus:border-transparent transition-all duration-300"
         />
         <button
           class="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold rounded-full transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-purple-500/25"
         >
-          Subscribe
+          {t.footer.newsletter.subscribe_button}
         </button>
       </div>
 
       <p class="text-sm text-gray-400">
-        No spam, unsubscribe anytime. We respect your privacy.
+        {t.footer.newsletter.privacy_note}
       </p>
     </div>
 
@@ -386,13 +376,11 @@
                 d="M13 10V3L4 14h7v7l9-11h-7z"></path>
             </svg>
           </div>
-          <h3 class="text-3xl font-light text-white">Daybreak Studio</h3>
+          <h3 class="text-3xl font-light text-white">{t.footer.studioInfo.title}</h3>
         </div>
 
         <p class="text-gray-300 mb-8 leading-relaxed text-lg">
-          A design and technology studio where creativity meets innovation. We
-          craft digital experiences that inspire, engage, and transform
-          businesses.
+          {t.footer.studioInfo.description}
         </p>
       </div>
       <div class="md:col-span-6" data-animate="studio-info">
@@ -418,7 +406,7 @@
               </svg>
             </div>
             <div>
-              <div class="text-white font-medium">Email</div>
+              <div class="text-white font-medium">{t.footer.studioInfo.email}</div>
               <div class="text-gray-400 text-sm">hola@daybreakstudio.com</div>
             </div>
           </div>
@@ -440,7 +428,7 @@
               </svg>
             </div>
             <div>
-              <div class="text-white font-medium">Phone</div>
+              <div class="text-white font-medium">{t.footer.studioInfo.phone}</div>
               <div class="text-gray-400 text-sm">+34 123 456 789</div>
             </div>
           </div>
@@ -532,36 +520,34 @@
       <div class="flex flex-col md:flex-row justify-between items-center">
         <div class="flex items-center mb-4 md:mb-0">
           <p class="text-gray-400 text-sm">
-            © 2025 Daybreak Studio. Crafted with
-            <span class="text-red-400 mx-1">♥</span>
-            in Spain.
+            {t.footer.copyright}
           </p>
         </div>
 
         <div class="flex items-center space-x-6 text-sm">
           <a
-            href="/privacy"
+            href={getLocalizedPath('/privacy')}
             class="text-gray-400 hover:text-white transition-colors duration-300 relative group"
           >
-            Privacy Policy
+            {t.footer.policies.privacy}
             <span
               class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500 group-hover:w-full transition-all duration-300"
             ></span>
           </a>
           <a
-            href="/terms"
+            href={getLocalizedPath('/terms')}
             class="text-gray-400 hover:text-white transition-colors duration-300 relative group"
           >
-            Terms of Service
+            {t.footer.policies.terms}
             <span
               class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-500 to-pink-500 group-hover:w-full transition-all duration-300"
             ></span>
           </a>
           <a
-            href="/cookies"
+            href={getLocalizedPath('/cookies')}
             class="text-gray-400 hover:text-white transition-colors duration-300 relative group"
           >
-            Cookies
+            {t.footer.policies.cookies}
             <span
               class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-pink-500 to-red-500 group-hover:w-full transition-all duration-300"
             ></span>
@@ -587,7 +573,7 @@
               stroke-width="2"
               d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
           </svg>
-          Back to Top
+          {t.footer.back_to_top}
         </button>
       </div>
     </div>

@@ -6,9 +6,17 @@ import Benefits from '../components/Benefits.astro';
 import ProjectsGrid from '../components/ProjectsGrid.astro';
 import CTASection from '../components/CTASection.astro';
 import Footer from '../components/Footer.astro';
+import {
+  getTranslations,
+  getLocalizedPath,
+} from "../i18n/utils";
+
+// Detect locale from Astro URL
+const currentLocale = Astro.url.pathname.startsWith('/en') ? 'en' : 'es';
+const t = getTranslations(currentLocale);
 ---
 
-<Layout title="Daybreak Studio - Desarrollo Web que Convierte | Sitios Web Profesionales">
+<Layout title={t.meta.title}>
   <Navigation />
   <Hero />
   <Benefits />

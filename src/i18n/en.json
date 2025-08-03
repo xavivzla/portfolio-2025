@@ -1,0 +1,209 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "work": "Work",
+    "writing": "Writing",
+    "contact": "Contact"
+  },
+  "hero": {
+    "badge": "Creative Studio",
+    "title": "Web Development that Converts",
+    "subtitle": "We create professional websites that not only look amazing, but also generate real results for your business.",
+    "cta_primary": "View Our Work",
+    "cta_secondary": "Let's Talk",
+    "scroll_indicator": "Scroll to explore"
+  },
+  "benefits": {
+      "title": "Why choose Daybreak Studio?",
+      "subtitle": "We combine exceptional design with advanced technical development to create digital experiences that drive your business growth.",
+      "items": [
+        {
+          "title": "User-Centered Design",
+          "description": "Every design decision is based on user research and UX best practices to ensure an exceptional experience."
+        },
+        {
+          "title": "Advanced Technical Development",
+          "description": "We use the latest technologies and frameworks to create fast, secure, and scalable websites."
+        },
+        {
+          "title": "Conversion Optimization",
+          "description": "We design every element with conversion in mind, maximizing the ROI of your digital investment."
+        },
+        {
+          "title": "Continuous Support",
+          "description": "We don't leave you alone after launch. We offer ongoing technical support and updates to keep your site current."
+        }
+      ],
+      "testimonials": {
+        "title": "What our clients say",
+        "items": [
+          {
+            "quote": "Amazing work. Our website now converts 3 times more than before. The team was professional and delivered exactly what they promised.",
+            "name": "María González",
+            "position": "CEO, TechStartup",
+            "initials": "MG"
+          },
+          {
+            "quote": "Super smooth process and exceptional results. In just 3 weeks we had our website running and generating leads. Highly recommended.",
+            "name": "Carlos Ruiz",
+            "position": "Founder, EcoShop",
+            "initials": "CR"
+          },
+          {
+            "quote": "The attention to detail and focus on conversion is impressive. Our online sales increased 250% after the redesign.",
+            "name": "Ana López",
+            "position": "Director, FashionBrand",
+            "initials": "AL"
+          }
+        ]
+      }
+    },
+  "stats": {
+    "completed": "Completed Projects",
+    "satisfied": "Satisfied Clients",
+    "response": "Response Time",
+    "conversion": "Conversion Increase"
+  },
+  "projects": {
+    "title": "Featured Projects",
+    "subtitle": "Explore some of our most recent work and discover how we've helped our clients achieve their digital goals.",
+    "view_all": "View All Projects",
+    "view_project": "View Project",
+    "items": [
+      {
+        "title": "Adaline Brand Case Study",
+        "description": "Drawing from biophilic spaces, Adaline's identity cultivates a grounded presence within the practice of prompt engineering. Embracing the organic and winding paths of invention, typography, color, and art direction combine to invite creativity and encourage thoughtful exploration.",
+        "date": "July 21, 2025",
+        "tags": ["Branding", "Identity"],
+        "featured": true,
+        "link": "/projects/adaline"
+      },
+      {
+        "title": "Dropbox Brand Guidelines",
+        "description": "Through interactive play and artful detail, we made a vibrant new world for the Dropbox brand. A place where the type dances, colours hum, and illustrations wink.",
+        "date": "January 16, 2025",
+        "tags": ["Web Design", "Interactive"],
+        "featured": false,
+        "link": "/projects/dropbox"
+      },
+      {
+        "title": "Uniswap x KidSuper",
+        "description": "With our mates at Uniswap and KidSuper, everything is game. This collaboration was ultimately forged in a shared belief of trying new things.",
+        "date": "August 5, 2024",
+        "tags": ["3D", "Motion"],
+        "featured": false,
+        "link": "/projects/uniswap"
+      },
+      {
+        "title": "Dropbox x McLaren F1",
+        "description": "We built a site that keeps pace with the story it tells: where every decision matters and every millisecond counts. Here, Dropbox Dash becomes the teammate behind the scenes.",
+        "date": "July 7, 2025",
+        "tags": ["Web Development", "Performance"],
+        "featured": false,
+        "link": "/projects/mclaren"
+      },
+      {
+        "title": "CTG x Adidas",
+        "description": "As part of Crypto: The Game's highly anticipated second season, we partnered up with Adidas to put a twist on the staple tracksuit from the iconic German sportswear brand.",
+        "date": "May 14, 2024",
+        "tags": ["NFT", "Gaming"],
+        "featured": false,
+        "link": "/projects/ctg-adidas"
+      },
+      {
+        "title": "Superpower.com",
+        "description": "The making of superpower.com was as much about restraint as it was about creative indulgence. A website experience that embodies their mission to transform healthcare.",
+        "date": "December 4, 2024",
+        "tags": ["Healthcare", "UX"],
+        "featured": false,
+        "link": "/projects/superpower"
+      }
+     ]
+   },
+   "cta": {
+    "badge": "Ready to start?",
+    "title": "Let's transform your digital presence",
+    "subtitle": "Let's work together to create a digital experience that takes your business to the next level.",
+    "features": [
+      "Free 30-minute consultation",
+      "Custom proposal in 48 hours",
+      "100% satisfaction guarantee"
+    ],
+    "cta_primary": "Start Project",
+    "cta_secondary": "View Pricing",
+    "contact_info": {
+      "email": "hello@daybreakstudio.com",
+      "phone": "+34 123 456 789",
+      "response_time": "Response in 24h"
+    }
+  },
+  "footer": {
+    "newsletter": {
+      "badge": "Newsletter",
+      "title": "Stay updated",
+      "subtitle": "Get the latest web design trends, development tips, and updates from our projects.",
+      "email_placeholder": "your@email.com",
+      "subscribe_button": "Subscribe",
+      "privacy_note": "No spam, unsubscribe anytime. We respect your privacy."
+    },
+    "studio": {
+      "name": "Daybreak Studio",
+      "description": "A design and technology studio where creativity meets innovation. We craft digital experiences that inspire, engage, and transform businesses.",
+      "availability": "Available for projects",
+      "contact_direct": "Direct Contact",
+      "email_response": "Response in 24h",
+      "phone_hours": "Mon-Fri 9:00-18:00"
+    },
+    "navigation": {
+      "title": "Navigation",
+      "home": "Home",
+      "about": "About",
+      "services": "Services",
+      "work": "Work",
+      "writing": "Writing"
+    },
+    "services": {
+      "title": "Services",
+      "web_design": "Web Design",
+      "web_development": "Web Development",
+      "ecommerce": "E-commerce",
+      "branding": "Branding",
+      "seo": "SEO & Marketing"
+    },
+    "quick_contact": {
+      "title": "Quick Contact",
+      "email": "Email",
+      "phone": "Phone",
+      "schedule_call": "Schedule Call",
+      "get_quote": "Get Quote"
+    },
+    "studioInfo": {
+      "title": "Daybreak Studio",
+      "description": "We are a creative studio specialized in web design and development. We create exceptional digital experiences that connect brands with their audiences and generate measurable results.",
+      "email": "Email",
+      "phone": "Phone"
+    },
+    "back_to_top": "Back to top",
+    "copyright": "© 2025 Daybreak Studio. All rights reserved.",
+    "policies": {
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "cookies": "Cookies"
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "close": "Close",
+    "open": "Open",
+    "menu": "Menu",
+    "language": "Language"
+  },
+  "meta": {
+    "title": "Daybreak Studio - Web Development that Converts | Professional Websites",
+    "description": "Design and web development studio specialized in creating digital experiences that convert visitors into customers."
+  }
+}

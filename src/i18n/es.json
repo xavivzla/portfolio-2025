@@ -1,0 +1,209 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Acerca",
+    "services": "Servicios",
+    "work": "Trabajo",
+    "writing": "Blog",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "badge": "Estudio Creativo",
+    "title": "Desarrollo Web que Convierte",
+    "subtitle": "Creamos sitios web profesionales que no solo se ven increíbles, sino que también generan resultados reales para tu negocio.",
+    "cta_primary": "Ver Nuestro Trabajo",
+    "cta_secondary": "Hablemos",
+    "scroll_indicator": "Desplázate para explorar"
+  },
+  "benefits": {
+      "title": "¿Por qué elegir Daybreak Studio?",
+      "subtitle": "Combinamos diseño excepcional con desarrollo técnico avanzado para crear experiencias digitales que impulsan el crecimiento de tu negocio.",
+      "items": [
+        {
+          "title": "Diseño Centrado en el Usuario",
+          "description": "Cada decisión de diseño se basa en investigación de usuarios y mejores prácticas de UX para garantizar una experiencia excepcional."
+        },
+        {
+          "title": "Desarrollo Técnico Avanzado",
+          "description": "Utilizamos las últimas tecnologías y frameworks para crear sitios web rápidos, seguros y escalables."
+        },
+        {
+          "title": "Optimización de Conversión",
+          "description": "Diseñamos cada elemento pensando en la conversión, maximizando el ROI de tu inversión digital."
+        },
+        {
+          "title": "Soporte Continuo",
+          "description": "No te dejamos solo después del lanzamiento. Ofrecemos soporte técnico continuo y actualizaciones para mantener tu sitio al día."
+        }
+      ],
+      "testimonials": {
+        "title": "Lo que dicen nuestros clientes",
+        "items": [
+          {
+            "quote": "Increíble trabajo. Nuestro sitio web ahora convierte 3 veces más que antes. El equipo fue profesional y entregó exactamente lo que prometieron.",
+            "name": "María González",
+            "position": "CEO, TechStartup",
+            "initials": "MG"
+          },
+          {
+            "quote": "Proceso súper fluido y resultados excepcionales. En solo 3 semanas teníamos nuestro sitio web funcionando y generando leads. Altamente recomendado.",
+            "name": "Carlos Ruiz",
+            "position": "Fundador, EcoShop",
+            "initials": "CR"
+          },
+          {
+            "quote": "La atención al detalle y el enfoque en conversión es impresionante. Nuestras ventas online aumentaron un 250% después del rediseño.",
+            "name": "Ana López",
+            "position": "Directora, FashionBrand",
+            "initials": "AL"
+          }
+        ]
+      }
+    },
+  "stats": {
+    "completed": "Proyectos Completados",
+    "satisfied": "Clientes Satisfechos",
+    "response": "Tiempo de Respuesta",
+    "conversion": "Aumento de Conversión"
+  },
+  "projects": {
+    "title": "Proyectos Destacados",
+    "subtitle": "Explora algunos de nuestros trabajos más recientes y descubre cómo hemos ayudado a nuestros clientes a alcanzar sus objetivos digitales.",
+    "view_all": "Ver Todos los Proyectos",
+    "view_project": "Ver Proyecto",
+    "items": [
+      {
+        "title": "Estudio de Caso de Marca Adaline",
+        "description": "Inspirándose en espacios biofílicos, la identidad de Adaline cultiva una presencia arraigada dentro de la práctica de ingeniería de prompts. Abrazando los caminos orgánicos y serpenteantes de la invención, la tipografía, el color y la dirección artística se combinan para invitar a la creatividad y fomentar la exploración reflexiva.",
+        "date": "21 de julio, 2025",
+        "tags": ["Branding", "Identidad"],
+        "featured": true,
+        "link": "/projects/adaline"
+      },
+      {
+        "title": "Guías de Marca Dropbox",
+        "description": "A través del juego interactivo y el detalle artístico, creamos un mundo nuevo y vibrante para la marca Dropbox. Un lugar donde la tipografía baila, los colores cantan y las ilustraciones guiñan.",
+        "date": "16 de enero, 2025",
+        "tags": ["Diseño Web", "Interactivo"],
+        "featured": false,
+        "link": "/projects/dropbox"
+      },
+      {
+        "title": "Uniswap x KidSuper",
+        "description": "Con nuestros compañeros de Uniswap y KidSuper, todo es juego. Esta colaboración se forjó finalmente en una creencia compartida de probar cosas nuevas.",
+        "date": "5 de agosto, 2024",
+        "tags": ["3D", "Motion"],
+        "featured": false,
+        "link": "/projects/uniswap"
+      },
+      {
+        "title": "Dropbox x McLaren F1",
+        "description": "Construimos un sitio que mantiene el ritmo de la historia que cuenta: donde cada decisión importa y cada milisegundo cuenta. Aquí, Dropbox Dash se convierte en el compañero de equipo detrás de escena.",
+        "date": "7 de julio, 2025",
+        "tags": ["Desarrollo Web", "Rendimiento"],
+        "featured": false,
+        "link": "/projects/mclaren"
+      },
+      {
+        "title": "CTG x Adidas",
+        "description": "Como parte de la muy esperada segunda temporada de Crypto: The Game, nos asociamos con Adidas para darle un giro al chándal básico de la icónica marca deportiva alemana.",
+        "date": "14 de mayo, 2024",
+        "tags": ["NFT", "Gaming"],
+        "featured": false,
+        "link": "/projects/ctg-adidas"
+      },
+      {
+        "title": "Superpower.com",
+        "description": "La creación de superpower.com fue tanto sobre la moderación como sobre la indulgencia creativa. Una experiencia web que encarna su misión de transformar la atención médica.",
+        "date": "4 de diciembre, 2024",
+        "tags": ["Salud", "UX"],
+        "featured": false,
+        "link": "/projects/superpower"
+      }
+     ]
+   },
+   "cta": {
+    "badge": "¿Listo para empezar?",
+    "title": "Transformemos tu presencia digital",
+    "subtitle": "Trabajemos juntos para crear una experiencia digital que impulse tu negocio al siguiente nivel.",
+    "features": [
+      "Consulta gratuita de 30 minutos",
+      "Propuesta personalizada en 48 horas",
+      "Garantía de satisfacción del 100%"
+    ],
+    "cta_primary": "Iniciar Proyecto",
+    "cta_secondary": "Ver Precios",
+    "contact_info": {
+      "email": "hola@daybreakstudio.com",
+      "phone": "+34 123 456 789",
+      "response_time": "Respuesta en 24h"
+    }
+  },
+  "footer": {
+    "newsletter": {
+      "badge": "Newsletter",
+      "title": "Mantente al día",
+      "subtitle": "Recibe las últimas tendencias en diseño web, consejos de desarrollo y actualizaciones de nuestros proyectos.",
+      "email_placeholder": "tu@email.com",
+      "subscribe_button": "Suscribirse",
+      "privacy_note": "Sin spam, cancela cuando quieras. Respetamos tu privacidad."
+    },
+    "studio": {
+      "name": "Daybreak Studio",
+      "description": "Un estudio de diseño y tecnología donde la creatividad se encuentra con la innovación. Creamos experiencias digitales que inspiran, involucran y transforman negocios.",
+      "availability": "Disponible para proyectos",
+      "contact_direct": "Contacto Directo",
+      "email_response": "Respuesta en 24h",
+      "phone_hours": "Lun-Vie 9:00-18:00"
+    },
+    "navigation": {
+      "title": "Navegación",
+      "home": "Inicio",
+      "about": "Acerca",
+      "services": "Servicios",
+      "work": "Trabajo",
+      "writing": "Blog"
+    },
+    "services": {
+      "title": "Servicios",
+      "web_design": "Diseño Web",
+      "web_development": "Desarrollo Web",
+      "ecommerce": "E-commerce",
+      "branding": "Branding",
+      "seo": "SEO & Marketing"
+    },
+    "quick_contact": {
+      "title": "Contacto Rápido",
+      "email": "Email",
+      "phone": "Teléfono",
+      "schedule_call": "Agendar Llamada",
+      "get_quote": "Solicitar Cotización"
+    },
+    "studioInfo": {
+      "title": "Daybreak Studio",
+      "description": "Somos un estudio creativo especializado en diseño y desarrollo web. Creamos experiencias digitales excepcionales que conectan marcas con sus audiencias y generan resultados medibles.",
+      "email": "Email",
+      "phone": "Teléfono"
+    },
+    "back_to_top": "Volver arriba",
+    "copyright": "© 2025 Daybreak Studio. Todos los derechos reservados.",
+    "policies": {
+      "privacy": "Política de Privacidad",
+      "terms": "Términos de Servicio",
+      "cookies": "Cookies"
+    }
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Error",
+    "success": "Éxito",
+    "close": "Cerrar",
+    "open": "Abrir",
+    "menu": "Menú",
+    "language": "Idioma"
+  },
+  "meta": {
+    "title": "Daybreak Studio - Desarrollo Web que Convierte | Sitios Web Profesionales",
+    "description": "Estudio de diseño y desarrollo web especializado en crear experiencias digitales que convierten visitantes en clientes."
+  }
+}

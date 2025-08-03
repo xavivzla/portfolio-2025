@@ -1,0 +1,23 @@
+---
+import Layout from '../../components/Layout.astro';
+import Navigation from '../../components/Navigation.astro';
+import Hero from '../../components/Hero.astro';
+import Benefits from '../../components/Benefits.astro';
+import ProjectsGrid from '../../components/ProjectsGrid.astro';
+import CTASection from '../../components/CTASection.astro';
+import Footer from '../../components/Footer.astro';
+import { getTranslations } from '../../i18n/utils';
+
+const t = getTranslations('en');
+---
+
+<Layout 
+  title={t.meta.title}
+>
+  <Navigation />
+  <Hero />
+  <Benefits />
+  <ProjectsGrid />
+  <CTASection />
+  <Footer />
+</Layout>
