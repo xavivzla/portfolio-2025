@@ -49,44 +49,131 @@ const projects = [
 ];
 ---
 
-<section class="py-20 px-6">
+<section class="py-20 px-6 bg-white dark:bg-gray-900 transition-colors duration-300" id="projects-section">
   <div class="max-w-7xl mx-auto">
     <!-- Section Header -->
-    <div class="mb-16 text-center">
-      <h2 class="text-4xl md:text-6xl font-light tracking-tight mb-6">
-        Selected Work
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-6xl font-light tracking-tight mb-6 text-gray-900 dark:text-white" data-animate="title">
+        Featured Work
       </h2>
-      <p class="text-lg text-gray-400 max-w-2xl mx-auto">
-        A collection of our recent projects spanning digital experiences, 
-        brand identity, and creative technology.
+      <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto" data-animate="subtitle">
+        Design that feels right. Tech that works well.
       </p>
     </div>
     
     <!-- Projects Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
-      {projects.map((project) => (
-        <ProjectCard
-          title={project.title}
-          description={project.description}
-          date={project.date}
-          tags={project.tags}
-          featured={project.featured}
-          link={project.link}
-        />
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12" id="projects-grid">
+      {projects.map((project, index) => (
+        <div data-animate="project-card" data-index={index}>
+          <ProjectCard
+            title={project.title}
+            description={project.description}
+            date={project.date}
+            tags={project.tags}
+            featured={project.featured}
+            link={project.link}
+          />
+        </div>
       ))}
     </div>
     
-    <!-- View All Link -->
+    <!-- View All Projects Button -->
     <div class="text-center mt-16">
       <a 
         href="/work" 
-        class="inline-flex items-center text-lg hover:text-gray-300 transition-colors group"
+        class="inline-flex items-center px-8 py-4 bg-transparent border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-medium rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 group"
+        data-animate="cta-button"
       >
-        View All Projects
-        <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        View All Work
+        <svg class="w-5 h-5 ml-2 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
         </svg>
       </a>
     </div>
   </div>
 </section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Función para inicializar animaciones de proyectos
+  function initProjectsAnimations() {
+    const projectsSection = document.getElementById('projects-section');
+    if (!projectsSection) return;
+
+    // Animación simple y confiable
+    gsap.set('[data-animate="title"], [data-animate="subtitle"], [data-animate="project-card"], [data-animate="cta-button"]', {
+      opacity: 0,
+      y: 30
+    });
+
+    ScrollTrigger.create({
+      trigger: projectsSection,
+      start: 'top 90%',
+      onEnter: () => {
+        const tl = gsap.timeline();
+        
+        tl.to('[data-animate="title"]', {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: 'power2.out'
+        })
+        .to('[data-animate="subtitle"]', {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: 'power2.out'
+        }, '-=0.4')
+        .to('[data-animate="project-card"]', {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: 'power2.out'
+        }, '-=0.3')
+        .to('[data-animate="cta-button"]', {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: 'power2.out'
+        }, '-=0.2');
+      }
+    });
+
+    // Animación de hover simple para las tarjetas
+    const projectCards = document.querySelectorAll('[data-animate="project-card"]');
+    projectCards.forEach((card) => {
+      const cardElement = card.querySelector('article');
+      if (cardElement) {
+        cardElement.addEventListener('mouseenter', () => {
+          gsap.to(cardElement, {
+            y: -8,
+            scale: 1.02,
+            duration: 0.3,
+            ease: 'power2.out'
+          });
+        });
+
+        cardElement.addEventListener('mouseleave', () => {
+          gsap.to(cardElement, {
+            y: 0,
+            scale: 1,
+            duration: 0.3,
+            ease: 'power2.out'
+          });
+        });
+      }
+    });
+  }
+
+  // Inicializar cuando el DOM esté listo
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProjectsAnimations);
+  } else {
+    initProjectsAnimations();
+  }
+</script>

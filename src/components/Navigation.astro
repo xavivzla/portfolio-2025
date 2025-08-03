@@ -4,12 +4,12 @@
 
 <nav class="pointer-events-auto z-[40] flex w-screen justify-center">
   <div
-    class="rounded-[30px] p-[4px] mt-4 flex justify-center overflow-hidden border-[1px] border-neutral-300/25 bg-neutral-50 shadow-lg shadow-neutral-500/5 backdrop-blur-3xl"
+    class="rounded-[30px] p-[4px] mt-4 flex justify-center overflow-hidden border-[1px] border-neutral-300/25 dark:border-neutral-700/25 bg-neutral-50 dark:bg-neutral-900 shadow-lg shadow-neutral-500/5 dark:shadow-neutral-900/20 backdrop-blur-3xl"
   >
     <div class="items relative space-x-1 md:flex">
       <button
         id="mobile-theme-toggle"
-        class="flex px-3 py-3 items-center cursor-pointer text-gray-600 hover:text-gray-900 transition-colors font-medium"
+        class="flex px-3 py-3 items-center cursor-pointer text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors font-medium"
       >
         <svg
           id="mobile-sun-icon"
@@ -42,48 +42,37 @@
       </button>
       <a class="rounded-[30px] group focus:outline-none" href="/"
         ><h1
-          class="relative px-3 py-3 text-xs font-normal text-neutral-500 group-hover:text-neutral-700"
+          class="relative px-3 py-3 text-xs font-normal text-neutral-500 dark:text-neutral-400 group-hover:text-purple-600 dark:group-hover:text-purple-400"
         >
           <span class="relative z-10">Inicio</span>
         </h1></a
       >
-
+      <a class="rounded-[30px] group focus:outline-none" href="/work"
+        ><h1
+          class="relative px-3 py-3 text-xs font-normal text-neutral-500 dark:text-neutral-400 group-hover:text-purple-600 dark:group-hover:text-purple-400"
+        >
+          <span class="relative z-10">Proyectos</span>
+        </h1></a
+      >
       <a class="rounded-[30px] group focus:outline-none" href="/services"
         ><h1
-          class="relative px-3 py-3 text-xs font-normal text-neutral-500 group-hover:text-neutral-700"
+          class="relative px-3 py-3 text-xs font-normal text-neutral-500 dark:text-neutral-400 group-hover:text-purple-600 dark:group-hover:text-purple-400"
         >
-          <span class="relative z-10">Services</span>
+          <span class="relative z-10">Servicios</span>
         </h1></a
-      ><a class="rounded-[30px] group focus:outline-none" href="/work"
+      >
+      <a class="rounded-[30px] group focus:outline-none" href="/contact"
         ><h1
-          class="relative px-3 py-3 text-xs font-normal text-neutral-500 group-hover:text-neutral-700"
+          class="relative px-3 py-3 text-xs font-normal text-neutral-500 dark:text-neutral-400 group-hover:text-purple-600 dark:group-hover:text-purple-400"
         >
-          <span class="relative z-10">Work</span>
-        </h1></a
-      ><a class="rounded-[30px] group focus:outline-none" href="/writing"
-        ><h1
-          class="relative px-3 py-3 text-xs font-normal text-neutral-500 group-hover:text-neutral-700"
-        >
-          <span class="relative z-10">Writing</span>
-        </h1></a
-      ><a class="rounded-[30px] group focus:outline-none" href="/about"
-        ><h1
-          class="relative px-3 py-3 text-xs font-normal text-neutral-500 group-hover:text-neutral-700"
-        >
-          <span class="relative z-10">About</span>
-        </h1></a
-      ><a class="rounded-[30px] group focus:outline-none" href="/contact"
-        ><h1
-          class="relative px-3 py-3 text-xs font-normal text-neutral-500 group-hover:text-neutral-700"
-        >
-          <span class="relative z-10">Contact</span>
+          <span class="relative z-10">Contacto</span>
         </h1></a
       >
     </div>
   </div>
 </nav>
 
-<script>
+<script is:inline>
   // Mobile menu toggle
   const mobileMenuButton = document.getElementById("mobile-menu-button");
   const mobileMenu = document.getElementById("mobile-menu");
@@ -92,60 +81,40 @@
     mobileMenu?.classList.toggle("hidden");
   });
 
-  // Theme toggle functionality
-  const themeToggle = document.getElementById("theme-toggle");
-  const mobileThemeToggle = document.getElementById("mobile-theme-toggle");
-  const sunIcon = document.getElementById("sun-icon");
-  const moonIcon = document.getElementById("moon-icon");
-  const mobileSunIcon = document.getElementById("mobile-sun-icon");
-  const mobileMoonIcon = document.getElementById("mobile-moon-icon");
-  const mobileThemeText = document.getElementById("mobile-theme-text");
+  // Wait for DOM to be fully loaded
+  document.addEventListener('DOMContentLoaded', function() {
+    // Get theme toggle elements
+    const mobileThemeToggle = document.getElementById("mobile-theme-toggle");
+    const mobileSunIcon = document.getElementById("mobile-sun-icon");
+    const mobileMoonIcon = document.getElementById("mobile-moon-icon");
 
-  // Check for saved theme preference or default to light
-  const currentTheme = localStorage.getItem("theme") || "light";
+    // Initialize theme icons based on current state
+    const isDark = document.documentElement.classList.contains("dark");
+    updateThemeIcons(!isDark); // Pass true if light mode, false if dark mode
 
-  // Apply theme on page load
-  if (currentTheme === "dark") {
-    document.documentElement.classList.add("dark");
-    updateThemeIcons(false);
-  } else {
-    document.documentElement.classList.remove("dark");
-    updateThemeIcons(true);
-  }
-
-  function updateThemeIcons(isLight: boolean) {
-    if (isLight) {
-      sunIcon?.classList.add("hidden");
-      moonIcon?.classList.remove("hidden");
-      mobileSunIcon?.classList.add("hidden");
-      mobileMoonIcon?.classList.remove("hidden");
-      if (mobileThemeText) mobileThemeText.textContent = "Dark Mode";
-    } else {
-      sunIcon?.classList.remove("hidden");
-      moonIcon?.classList.add("hidden");
-      mobileSunIcon?.classList.remove("hidden");
-      mobileMoonIcon?.classList.add("hidden");
-      if (mobileThemeText) mobileThemeText.textContent = "Light Mode";
+    function updateThemeIcons(isLight) {
+      if (isLight) {
+        // Light mode: show moon icon (to switch to dark)
+        mobileSunIcon?.classList.add("hidden");
+        mobileMoonIcon?.classList.remove("hidden");
+      } else {
+        // Dark mode: show sun icon (to switch to light)
+        mobileSunIcon?.classList.remove("hidden");
+        mobileMoonIcon?.classList.add("hidden");
+      }
     }
-  }
 
-  function toggleTheme() {
-    const isCurrentlyDark = document.documentElement.classList.contains("dark");
-
-    if (isCurrentlyDark) {
-      // Switch to light
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-      updateThemeIcons(true);
-    } else {
-      // Switch to dark
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-      updateThemeIcons(false);
+    function toggleTheme() {
+      const isCurrentlyDark = document.documentElement.classList.contains("dark");
+      
+      // Toggle the dark class - localStorage is handled by Layout.astro
+      document.documentElement.classList.toggle("dark");
+      
+      // Update icons based on new state (opposite of what it was)
+      updateThemeIcons(isCurrentlyDark); // If was dark, now is light (true)
     }
-  }
 
-  // Add event listeners to both theme toggle buttons
-  themeToggle?.addEventListener("click", toggleTheme);
-  mobileThemeToggle?.addEventListener("click", toggleTheme);
+    // Add event listener to mobile theme toggle button
+    mobileThemeToggle?.addEventListener("click", toggleTheme);
+  });
 </script>

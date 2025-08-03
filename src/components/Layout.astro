@@ -8,7 +8,7 @@ const { title = "Daybreak Studio" } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="">
     <head>
         <meta charset="UTF-8" />
         <meta
@@ -19,9 +19,28 @@ const { title = "Daybreak Studio" } = Astro.props;
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
-
+        <script is:inline>
+          // Theme detection and initialization
+          function getThemePreference() {
+            if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+              return localStorage.getItem('theme');
+            }
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          
+          const isDark = getThemePreference() === 'dark';
+          document.documentElement.classList[isDark ? 'add' : 'remove']('dark');
+          
+          if (typeof localStorage !== 'undefined') {
+            const observer = new MutationObserver(() => {
+              const isDark = document.documentElement.classList.contains('dark');
+              localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            });
+            observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+          }
+        </script>
     </head>
-    <body class="bg-white text-black font-sans overflow-x-hidden transition-colors duration-300">
+    <body class="bg-white dark:bg-gray-900 text-black dark:text-white font-sans overflow-x-hidden transition-colors duration-300">
     <slot />
   </body>
 </html>
@@ -36,17 +55,6 @@ const { title = "Daybreak Studio" } = Astro.props;
   body {
     margin: 0;
     padding: 0;
-  }
-  
-  /* Dark mode styles */
-  html.dark body {
-    background-color: black !important;
-    color: white !important;
-  }
-  
-  html.dark nav {
-    background-color: rgba(0, 0, 0, 0.8) !important;
-    border-bottom-color: rgba(255, 255, 255, 0.1) !important;
   }
   
   /* View Transitions */
@@ -83,49 +91,5 @@ const { title = "Daybreak Studio" } = Astro.props;
     to {
       opacity: 1;
     }
-  }
-  
-  html.dark .bg-gray-900 {
-    background-color: #111827 !important;
-  }
-  
-  html.dark .bg-gray-800 {
-    background-color: #1f2937 !important;
-  }
-  
-  html.dark .text-gray-400 {
-    color: #9ca3af !important;
-  }
-  
-  html.dark .text-gray-300 {
-    color: #d1d5db !important;
-  }
-  
-  html.dark .border-gray-700 {
-    border-color: #374151 !important;
-  }
-  
-  html.dark .text-gray-600 {
-    color: #d1d5db !important;
-  }
-  
-  html.dark .text-gray-900 {
-    color: white !important;
-  }
-  
-  html.dark .bg-white {
-    background-color: black !important;
-  }
-  
-  html.dark .text-black {
-    color: white !important;
-  }
-  
-  html.light .border-white\/10 {
-    border-color: rgba(0, 0, 0, 0.1) !important;
-  }
-  
-  html.light .hover\:bg-white\/10:hover {
-    background-color: rgba(0, 0, 0, 0.05) !important;
   }
 </style>
