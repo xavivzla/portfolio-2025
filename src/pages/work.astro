@@ -58,7 +58,7 @@ const allProjects = [
   },
   {
     title: "Daybreak Country Club",
-    description: "Game on! To gear up for our third-year anniversary, we reimagined Daybreak Studio as a country club in its hayday. This exclusive drop for our team and friends of the studio is brought to life on a specially curated microsite.",
+    description: "Game on! To gear up for our third-year anniversary, we reimagined Xavier González as a country club in its hayday. This exclusive drop for our team and friends of the studio is brought to life on a specially curated microsite.",
     date: "March 31, 2024",
     tags: ["Branding", "Web Design"],
     link: "/projects/country-club"
@@ -66,7 +66,7 @@ const allProjects = [
 ];
 ---
 
-<Layout title="Work - Daybreak Studio">
+<Layout title="Work - Xavier González">
   <Navigation />
   
   <main class="pt-20">
@@ -87,20 +87,23 @@ const allProjects = [
     <section class="px-6 mb-12">
       <div class="max-w-7xl mx-auto">
         <div class="flex flex-wrap justify-center gap-4">
-          <button class="px-6 py-2 bg-white text-black rounded-full text-sm font-medium hover:bg-gray-200 transition-colors">
-            All
+          <button class="filter-btn px-6 py-2 bg-white text-black rounded-full text-sm font-medium hover:bg-gray-200 transition-colors" data-filter="all">
+            Todos
           </button>
-          <button class="px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors">
+          <button class="filter-btn px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors" data-filter="Branding">
             Branding
           </button>
-          <button class="px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors">
-            Web Design
+          <button class="filter-btn px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors" data-filter="Web Design">
+            Diseño Web
           </button>
-          <button class="px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors">
-            Interactive
+          <button class="filter-btn px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors" data-filter="Interactive">
+            Interactivo
           </button>
-          <button class="px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors">
-            3D & Motion
+          <button class="filter-btn px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors" data-filter="3D">
+            3D y Motion
+          </button>
+          <button class="filter-btn px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors" data-filter="Web Development">
+            Desarrollo Web
           </button>
         </div>
       </div>
@@ -109,16 +112,18 @@ const allProjects = [
     <!-- Projects Grid -->
     <section class="px-6 pb-20">
       <div class="max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 min-h-[800px]">
           {allProjects.map((project) => (
-            <ProjectCard
-              title={project.title}
-              description={project.description}
-              date={project.date}
-              tags={project.tags}
-              featured={project.featured}
-              link={project.link}
-            />
+            <div class="project-item" data-tags={project.tags.join(',')}>
+              <ProjectCard
+                title={project.title}
+                description={project.description}
+                date={project.date}
+                tags={project.tags}
+                featured={project.featured}
+                link={project.link}
+              />
+            </div>
           ))}
         </div>
       </div>
@@ -127,3 +132,34 @@ const allProjects = [
   
   <Footer />
 </Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectItems = document.querySelectorAll('.project-item');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', function(this: HTMLButtonElement) {
+        const filter = this.getAttribute('data-filter');
+        
+        // Update active button
+        filterButtons.forEach(btn => {
+          btn.classList.remove('bg-white', 'text-black');
+          btn.classList.add('bg-gray-800', 'text-white');
+        });
+        this.classList.remove('bg-gray-800', 'text-white');
+        this.classList.add('bg-white', 'text-black');
+        
+        // Filter projects
+        projectItems.forEach(item => {
+          const tags = item.getAttribute('data-tags');
+          if (filter === 'all' || (tags && filter && tags.includes(filter))) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  });
+</script>

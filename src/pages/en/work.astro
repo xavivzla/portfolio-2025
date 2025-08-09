@@ -1,51 +1,165 @@
 ---
 import Layout from '../../components/Layout.astro';
 import Navigation from '../../components/Navigation.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
 import Footer from '../../components/Footer.astro';
-import { getTranslations } from '../../i18n/utils';
 
-const t = getTranslations('en');
+// Expanded project data
+const allProjects = [
+  {
+    title: "Adaline Brand Case Study",
+    description: "Drawing from biophilic spaces, Adaline's identity cultivates a grounded presence within the practice of prompt engineering. Embracing the organic and winding paths of invention, typography, color, and art direction combine to invite creativity and encourage thoughtful exploration.",
+    date: "July 21, 2025",
+    tags: ["Branding", "Identity"],
+    featured: true,
+    link: "/projects/adaline"
+  },
+  {
+    title: "Dropbox Brand Guidelines",
+    description: "Through interactive play and artful detail, we made a vibrant new world for the Dropbox brand. A place where the type dances, colours hum, and illustrations wink.",
+    date: "January 16, 2025",
+    tags: ["Web Design", "Interactive"],
+    link: "/projects/dropbox"
+  },
+  {
+    title: "Uniswap x KidSuper",
+    description: "With our mates at Uniswap and KidSuper, everything is game. This collaboration was ultimately forged in a shared belief of trying new things.",
+    date: "August 5, 2024",
+    tags: ["3D", "Motion"],
+    link: "/projects/uniswap"
+  },
+  {
+    title: "Dropbox x McLaren F1",
+    description: "We built a site that keeps pace with the story it tells: where every decision matters and every millisecond counts. Here, Dropbox Dash becomes the teammate behind the scenes.",
+    date: "July 7, 2025",
+    tags: ["Web Development", "Performance"],
+    link: "/projects/mclaren"
+  },
+  {
+    title: "CTG x Adidas",
+    description: "As part of Crypto: The Game's highly anticipated second season, we partnered up with Adidas to put a twist on the staple tracksuit from the iconic German sportswear brand.",
+    date: "May 14, 2024",
+    tags: ["NFT", "Gaming"],
+    link: "/projects/ctg-adidas"
+  },
+  {
+    title: "Superpower.com",
+    description: "The making of superpower.com was as much about restraint as it was about creative indulgence. A website experience that embodies their mission to transform healthcare.",
+    date: "December 4, 2024",
+    tags: ["Healthcare", "UX"],
+    link: "/projects/superpower"
+  },
+  {
+    title: "Toronto Tech Week 2025",
+    description: "To celebrate Toronto Tech Week's return this year, we built out an interactive playground for the city to see itself and its future. Take the 501 streetcar and make your way over to a weeklong collection of events.",
+    date: "February 18, 2025",
+    tags: ["Event", "Interactive"],
+    link: "/projects/toronto-tech"
+  },
+  {
+    title: "Daybreak Country Club",
+    description: "Game on! To gear up for our third-year anniversary, we reimagined Xavier González Studio as a country club in its hayday. This exclusive drop for our team and friends of the studio is brought to life on a specially curated microsite.",
+    date: "March 31, 2024",
+    tags: ["Branding", "Web Design"],
+    link: "/projects/country-club"
+  }
+];
 ---
 
-<Layout 
-  title="Work - Daybreak Studio"
->
+<Layout title="Work - Xavier González Studio">
   <Navigation />
-
+  
   <main class="pt-20">
-    <!-- Hero Section -->
+    <!-- Page Header -->
     <section class="py-20 px-6">
-      <div class="max-w-4xl mx-auto text-center">
-        <h1 class="text-5xl md:text-7xl font-light tracking-tight mb-8">
+      <div class="max-w-7xl mx-auto text-center">
+        <h1 class="text-5xl md:text-7xl font-light tracking-tight mb-6">
           Our Work
         </h1>
-        <p class="text-xl md:text-2xl text-gray-400 leading-relaxed">
-          Explore our portfolio of successful projects and the impact we've
-          created for our clients.
+        <p class="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto">
+          A comprehensive collection of our creative projects spanning digital experiences, 
+          brand identity, interactive design, and innovative technology solutions.
         </p>
       </div>
     </section>
-
-    <!-- Work Grid -->
-    <section class="py-20 px-6">
-      <div class="max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="group cursor-pointer">
-            <div class="aspect-video bg-gradient-to-br from-purple-600 to-blue-600 rounded-2xl mb-6 group-hover:scale-105 transition-transform duration-300">
+    
+    <!-- Filter Tags -->
+    <section class="px-6 mb-12">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-wrap justify-center gap-4">
+          <button class="filter-btn px-6 py-2 bg-white text-black rounded-full text-sm font-medium hover:bg-gray-200 transition-colors" data-filter="all">
+            All
+          </button>
+          <button class="filter-btn px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors" data-filter="Branding">
+            Branding
+          </button>
+          <button class="filter-btn px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors" data-filter="Web Design">
+            Web Design
+          </button>
+          <button class="filter-btn px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors" data-filter="Interactive">
+            Interactive
+          </button>
+          <button class="filter-btn px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors" data-filter="3D">
+            3D & Motion
+          </button>
+          <button class="filter-btn px-6 py-2 bg-gray-800 text-white rounded-full text-sm font-medium hover:bg-gray-700 transition-colors" data-filter="Web Development">
+            Web Development
+          </button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Projects Grid -->
+    <section class="px-6 pb-20">
+      <div class="max-w-7xl mx-auto">
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 min-h-[800px]">
+          {allProjects.map((project) => (
+            <div class="project-item" data-tags={project.tags.join(',')}>
+              <ProjectCard
+                title={project.title}
+                description={project.description}
+                date={project.date}
+                tags={project.tags}
+                featured={project.featured}
+                link={project.link}
+              />
             </div>
-            <h3 class="text-2xl font-light mb-2">E-commerce Platform</h3>
-            <p class="text-gray-400">Modern e-commerce solution with advanced features</p>
-          </div>
-          <div class="group cursor-pointer">
-            <div class="aspect-video bg-gradient-to-br from-green-600 to-teal-600 rounded-2xl mb-6 group-hover:scale-105 transition-transform duration-300">
-            </div>
-            <h3 class="text-2xl font-light mb-2">Brand Identity</h3>
-            <p class="text-gray-400">Complete brand redesign and digital presence</p>
-          </div>
+          ))}
         </div>
       </div>
     </section>
   </main>
-
+  
   <Footer />
 </Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectItems = document.querySelectorAll('.project-item');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', function(this: HTMLButtonElement) {
+        const filter = this.getAttribute('data-filter');
+        
+        // Update active button
+        filterButtons.forEach(btn => {
+          btn.classList.remove('bg-white', 'text-black');
+          btn.classList.add('bg-gray-800', 'text-white');
+        });
+        this.classList.remove('bg-gray-800', 'text-white');
+        this.classList.add('bg-white', 'text-black');
+        
+        // Filter projects
+        projectItems.forEach(item => {
+          const tags = item.getAttribute('data-tags');
+          if (filter === 'all' || (tags && filter && tags.includes(filter))) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  });
+</script>

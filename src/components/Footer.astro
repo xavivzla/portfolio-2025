@@ -1,8 +1,8 @@
 ---
-import { getTranslations, getLocalizedPath } from '../i18n/utils';
+import { getTranslations, getLocalizedPath } from "../i18n/utils";
 
 // Detect locale from Astro URL
-const currentLocale = Astro.url.pathname.startsWith('/en') ? 'en' : 'es';
+const currentLocale = Astro.url.pathname.startsWith("/en") ? "en" : "es";
 const t = getTranslations(currentLocale);
 ---
 
@@ -16,278 +16,256 @@ const t = getTranslations(currentLocale);
     // Floating shapes animation
     const floatingShapes = document.querySelectorAll(".floating-shape");
 
-    floatingShapes.forEach((shape, index) => {
-      const speed = parseFloat((shape as HTMLElement).dataset.speed || "0.3");
+    // floatingShapes.forEach((shape, index) => {
+    //   const speed = parseFloat((shape as HTMLElement).dataset.speed || "0.3");
 
-      // Continuous floating animation
-      gsap.to(shape, {
-        y: "-=30",
-        rotation: "+=10",
-        duration: 3 + index * 0.5,
-        ease: "power2.inOut",
-        yoyo: true,
-        repeat: -1,
-      });
+    //   // Continuous floating animation
+    //   gsap.to(shape, {
+    //     y: "-=30",
+    //     rotation: "+=10",
+    //     duration: 3 + index * 0.5,
+    //     ease: "power2.inOut",
+    //     yoyo: true,
+    //     repeat: -1,
+    //   });
 
-      // Parallax effect on scroll
-      gsap.to(shape, {
-        y: -100 * speed,
-        scrollTrigger: {
-          trigger: "footer",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1,
-        },
-      });
-    });
+    //   // Parallax effect on scroll
+    //   gsap.to(shape, {
+    //     y: -100 * speed,
+    //     scrollTrigger: {
+    //       trigger: "footer",
+    //       start: "top bottom",
+    //       end: "bottom top",
+    //       scrub: 1,
+    //     },
+    //   });
+    // });
 
     // Newsletter section entrance animation
-    const newsletterTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: '[data-animate="newsletter"]',
-        start: "top 80%",
-        toggleActions: "play none none reverse",
-      },
-    });
+    // const newsletterTl = gsap.timeline({
+    //   scrollTrigger: {
+    //     trigger: '[data-animate="newsletter"]',
+    //     start: "top 80%",
+    //     toggleActions: "play none none reverse",
+    //   },
+    // });
 
-    newsletterTl
-      .from('[data-animate="newsletter"] .inline-flex', {
-        opacity: 0,
-        y: 30,
-        duration: 0.6,
-        ease: "power2.out",
-      })
-      .from(
-        '[data-animate="newsletter"] h2',
-        {
-          opacity: 0,
-          y: 40,
-          duration: 0.8,
-          ease: "power2.out",
-        },
-        "-=0.3",
-      )
-      .from(
-        '[data-animate="newsletter"] p',
-        {
-          opacity: 0,
-          y: 30,
-          duration: 0.6,
-          ease: "power2.out",
-        },
-        "-=0.4",
-      )
-      .from(
-        '[data-animate="newsletter"] .flex',
-        {
-          opacity: 0,
-          y: 30,
-          duration: 0.6,
-          ease: "power2.out",
-        },
-        "-=0.3",
-      );
+    // newsletterTl
+    //   .from('[data-animate="newsletter"] .inline-flex', {
+    //     opacity: 0,
+    //     y: 30,
+    //     duration: 0.6,
+    //     ease: "power2.out",
+    //   })
+    //   .from(
+    //     '[data-animate="newsletter"] h2',
+    //     {
+    //       opacity: 0,
+    //       y: 40,
+    //       duration: 0.8,
+    //       ease: "power2.out",
+    //     },
+    //     "-=0.3",
+    //   )
+    //   .from(
+    //     '[data-animate="newsletter"] p',
+    //     {
+    //       opacity: 0,
+    //       y: 30,
+    //       duration: 0.6,
+    //       ease: "power2.out",
+    //     },
+    //     "-=0.4",
+    //   )
+    //   .from(
+    //     '[data-animate="newsletter"] .flex',
+    //     {
+    //       opacity: 0,
+    //       y: 30,
+    //       duration: 0.6,
+    //       ease: "power2.out",
+    //     },
+    //     "-=0.3",
+    //   );
 
-    // Footer sections staggered animation
-    const footerSections = [
-      '[data-animate="studio-info"]',
-    ];
+    // // Footer sections staggered animation
+    // const footerSections = ['[data-animate="studio-info"]'];
 
-    footerSections.forEach((selector, index) => {
-      gsap.from(selector, {
-        opacity: 0,
-        y: 50,
-        duration: 0.8,
-        ease: "power2.out",
-        delay: index * 0.1,
-        scrollTrigger: {
-          trigger: selector,
-          start: "top 85%",
-          toggleActions: "play none none reverse",
-        },
-      });
-    });
+    // footerSections.forEach((selector, index) => {
+    //   gsap.from(selector, {
+    //     opacity: 0,
+    //     y: -50,
+    //     duration: 0.8,
+    //     ease: "power2.out",
+    //     delay: index * 0.1,
+    //     scrollTrigger: {
+    //       trigger: selector,
+    //       start: "top 85%",
+    //       toggleActions: "play none none reverse",
+    //     },
+    //   });
+    // });
 
-    // Contact cards hover animations
-    const contactCards = document.querySelectorAll(
-      '[data-animate="studio-info"] .group',
-    );
+    // // Contact cards hover animations
+    // const contactCards = document.querySelectorAll(
+    //   '[data-animate="studio-info"] .group',
+    // );
 
-    contactCards.forEach((card) => {
-      card.addEventListener("mouseenter", () => {
-        gsap.to(card, {
-          y: -5,
-          duration: 0.3,
-          ease: "power2.out",
-        });
-      });
+    // contactCards.forEach((card) => {
+    //   card.addEventListener("mouseenter", () => {
+    //     gsap.to(card, {
+    //       y: -5,
+    //       duration: 0.3,
+    //       ease: "power2.out",
+    //     });
+    //   });
 
-      card.addEventListener("mouseleave", () => {
-        gsap.to(card, {
-          y: 0,
-          duration: 0.3,
-          ease: "power2.out",
-        });
-      });
-    });
+    //   card.addEventListener("mouseleave", () => {
+    //     gsap.to(card, {
+    //       y: 0,
+    //       duration: 0.3,
+    //       ease: "power2.out",
+    //     });
+    //   });
+    // });
 
-    // Social media icons animation
-    const socialIcons = document.querySelectorAll(
-      '[data-animate="studio-info"] .flex a',
-    );
+    // // Social media icons animation
+    // const socialIcons = document.querySelectorAll(
+    //   '[data-animate="studio-info"] .flex a',
+    // );
 
-    socialIcons.forEach((icon, index) => {
-      gsap.from(icon, {
-        opacity: 0,
-        scale: 0,
-        rotation: 180,
-        duration: 0.6,
-        ease: "back.out(1.7)",
-        delay: index * 0.1,
-        scrollTrigger: {
-          trigger: '[data-animate="studio-info"]',
-          start: "top 80%",
-          toggleActions: "play none none reverse",
-        },
-      });
-    });
+    // socialIcons.forEach((icon, index) => {
+    //   gsap.from(icon, {
+    //     opacity: 0,
+    //     scale: 0,
+    //     rotation: 180,
+    //     duration: 0.6,
+    //     ease: "back.out(1.7)",
+    //     delay: index * 0.1,
+    //     scrollTrigger: {
+    //       trigger: '[data-animate="studio-info"]',
+    //       start: "top 100%",
+    //       toggleActions: "play none none reverse",
+    //     },
+    //   });
+    // });
 
     // Services links animation with stagger (removed - elements don't exist)
     // Navigation links animation with stagger (removed - elements don't exist)
-    
+
     // Placeholder for future navigation/services animations
-     // gsap.from('[data-animate="services"] li', {
-     //   opacity: 0,
-     //   x: -30,
-     //   duration: 0.6,
-     //   ease: "power2.out",
-     //   stagger: 0.1,
-     //   scrollTrigger: {
-     //     trigger: '[data-animate="services"]',
-     //     start: "top 85%",
-     //     toggleActions: "play none none reverse",
-     //   },
-     // });
+    // gsap.from('[data-animate="services"] li', {
+    //   opacity: 0,
+    //   x: -30,
+    //   duration: 0.6,
+    //   ease: "power2.out",
+    //   stagger: 0.1,
+    //   scrollTrigger: {
+    //     trigger: '[data-animate="services"]',
+    //     start: "top 85%",
+    //     toggleActions: "play none none reverse",
+    //   },
+    // });
 
     // Bottom footer animation
-    gsap.from('[data-animate="bottom-footer"]', {
-      opacity: 0,
-      y: 30,
-      duration: 0.8,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: '[data-animate="bottom-footer"]',
-        start: "top 90%",
-        toggleActions: "play none none reverse",
-      },
-    });
+    // gsap.from('[data-animate="bottom-footer"]', {
+    //   opacity: 0,
+    //   y: 30,
+    //   duration: 0.8,
+    //   ease: "power2.out",
+    //   scrollTrigger: {
+    //     trigger: '[data-animate="bottom-footer"]',
+    //     start: "top 90%",
+    //     toggleActions: "play none none reverse",
+    //   },
+    // });
 
-    // Back to top button special animation
-    const backToTopBtn = document.querySelector(
-      '[data-animate="bottom-footer"] button',
-    );
+    // // Back to top button special animation
+    // const backToTopBtn = document.querySelector(
+    //   '[data-animate="bottom-footer"] button',
+    // );
 
-    if (backToTopBtn) {
-      gsap.from(backToTopBtn, {
-        opacity: 0,
-        scale: 0,
-        rotation: 360,
-        duration: 0.8,
-        ease: "back.out(1.7)",
-        delay: 0.3,
-        scrollTrigger: {
-          trigger: '[data-animate="bottom-footer"]',
-          start: "top 90%",
-          toggleActions: "play none none reverse",
-        },
-      });
+    // if (backToTopBtn) {
+    //   gsap.from(backToTopBtn, {
+    //     opacity: 0,
+    //     scale: 0,
+    //     rotation: 360,
+    //     duration: 0.8,
+    //     ease: "back.out(1.7)",
+    //     delay: 0.3,
+    //     scrollTrigger: {
+    //       trigger: '[data-animate="bottom-footer"]',
+    //       start: "top 90%",
+    //       toggleActions: "play none none reverse",
+    //     },
+    //   });
 
-      // Pulse animation on hover
-      backToTopBtn.addEventListener("mouseenter", () => {
-        gsap.to(backToTopBtn, {
-          scale: 1.05,
-          duration: 0.3,
-          ease: "power2.out",
-        });
-      });
+    //   // Pulse animation on hover
+    //   backToTopBtn.addEventListener("mouseenter", () => {
+    //     gsap.to(backToTopBtn, {
+    //       scale: 1.05,
+    //       duration: 0.3,
+    //       ease: "power2.out",
+    //     });
+    //   });
 
-      backToTopBtn.addEventListener("mouseleave", () => {
-        gsap.to(backToTopBtn, {
-          scale: 1,
-          duration: 0.3,
-          ease: "power2.out",
-        });
-      });
-    }
+    //   backToTopBtn.addEventListener("mouseleave", () => {
+    //     gsap.to(backToTopBtn, {
+    //       scale: 1,
+    //       duration: 0.3,
+    //       ease: "power2.out",
+    //     });
+    //   });
+    // }
 
-    // Newsletter form interactions
-    const emailInput = document.querySelector('input[type="email"]');
-    const subscribeBtn = document.querySelector(
-      '[data-animate="newsletter"] button',
-    );
+    // // Newsletter form interactions
+    // const emailInput = document.querySelector('input[type="email"]');
+    // const subscribeBtn = document.querySelector(
+    //   '[data-animate="newsletter"] button',
+    // );
 
-    if (emailInput && subscribeBtn) {
-      emailInput.addEventListener("focus", () => {
-        gsap.to(emailInput, {
-          scale: 1.02,
-          duration: 0.3,
-          ease: "power2.out",
-        });
-      });
+    // if (emailInput && subscribeBtn) {
+    //   emailInput.addEventListener("focus", () => {
+    //     gsap.to(emailInput, {
+    //       scale: 1.02,
+    //       duration: 0.3,
+    //       ease: "power2.out",
+    //     });
+    //   });
 
-      emailInput.addEventListener("blur", () => {
-        gsap.to(emailInput, {
-          scale: 1,
-          duration: 0.3,
-          ease: "power2.out",
-        });
-      });
+    //   emailInput.addEventListener("blur", () => {
+    //     gsap.to(emailInput, {
+    //       scale: 1,
+    //       duration: 0.3,
+    //       ease: "power2.out",
+    //     });
+    //   });
 
-      subscribeBtn.addEventListener("click", (e) => {
-        e.preventDefault();
+    //   // subscribeBtn.addEventListener("click", (e) => {
+    //   //   e.preventDefault();
 
-        // Success animation
-        gsap.to(subscribeBtn, {
-          scale: 0.95,
-          duration: 0.1,
-          ease: "power2.out",
-          yoyo: true,
-          repeat: 1,
-          onComplete: () => {
-            // Add success feedback here
-            console.log("Newsletter subscription animation completed");
-          },
-        });
-      });
-    }
+    //   //   // Success animation
+    //   //   gsap.to(subscribeBtn, {
+    //   //     scale: 0.95,
+    //   //     duration: 0.1,
+    //   //     ease: "power2.out",
+    //   //     yoyo: true,
+    //   //     repeat: 1,
+    //   //     onComplete: () => {
+    //   //       // Add success feedb ack here
+    //   //       console.log("Newsletter subscription animation completed");
+    //   //     },
+    //   //   });
+    //   // });
+    // }
   });
 </script>
 
 <footer
-  class="relative overflow-hidden bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 dark:from-black dark:via-purple-950 dark:to-blue-950"
+  class="relative overflow-hidden bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 dark:from-black dark:via-purple-950 dark:to-blue-950 z-20"
 >
   <!-- Animated Background Elements -->
   <div class="absolute inset-0 overflow-hidden">
-    <!-- Floating Geometric Shapes -->
-    <div
-      class="floating-shape absolute w-32 h-32 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-full blur-xl"
-      data-speed="0.3"
-      style="top: 10%; left: 10%;"
-    >
-    </div>
-    <div
-      class="floating-shape absolute w-24 h-24 bg-gradient-to-r from-purple-500/15 to-pink-500/15 rounded-lg rotate-45 blur-lg"
-      data-speed="0.5"
-      style="top: 60%; right: 15%;"
-    >
-    </div>
-    <div
-      class="floating-shape absolute w-40 h-40 bg-gradient-to-r from-cyan-500/8 to-blue-500/8 rounded-full blur-2xl"
-      data-speed="0.2"
-      style="bottom: 20%; left: 60%;"
-    >
-    </div>
-
     <!-- Grid Pattern -->
     <div
       class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px]"
@@ -301,7 +279,7 @@ const t = getTranslations(currentLocale);
     </div>
   </div>
 
-  <div class="relative z-10 max-w-7xl mx-auto px-6 py-20">
+  <div class="relative z-30 max-w-7xl mx-auto px-6 py-20">
     <!-- Newsletter Section -->
     <div class="text-center mb-16" data-animate="newsletter">
       <div
@@ -319,7 +297,9 @@ const t = getTranslations(currentLocale);
             stroke-width="2"
             d="M13 10V3L4 14h7v7l9-11h-7z"></path>
         </svg>
-        <span class="text-sm font-medium text-blue-300">{t.footer.newsletter.badge}</span>
+        <span class="text-sm font-medium text-blue-300"
+          >{t.footer.newsletter.badge}</span
+        >
       </div>
 
       <h2 class="text-4xl md:text-5xl font-light mb-6 text-white">
@@ -376,7 +356,9 @@ const t = getTranslations(currentLocale);
                 d="M13 10V3L4 14h7v7l9-11h-7z"></path>
             </svg>
           </div>
-          <h3 class="text-3xl font-light text-white">{t.footer.studioInfo.title}</h3>
+          <h3 class="text-3xl font-light text-white">
+            {t.footer.studioInfo.title}
+          </h3>
         </div>
 
         <p class="text-gray-300 mb-8 leading-relaxed text-lg">
@@ -406,8 +388,10 @@ const t = getTranslations(currentLocale);
               </svg>
             </div>
             <div>
-              <div class="text-white font-medium">{t.footer.studioInfo.email}</div>
-              <div class="text-gray-400 text-sm">hola@daybreakstudio.com</div>
+              <div class="text-white font-medium">
+                {t.footer.studioInfo.email}
+              </div>
+              <div class="text-gray-400 text-sm">hola@xaviergonzalez.com</div>
             </div>
           </div>
 
@@ -428,7 +412,9 @@ const t = getTranslations(currentLocale);
               </svg>
             </div>
             <div>
-              <div class="text-white font-medium">{t.footer.studioInfo.phone}</div>
+              <div class="text-white font-medium">
+                {t.footer.studioInfo.phone}
+              </div>
               <div class="text-gray-400 text-sm">+34 123 456 789</div>
             </div>
           </div>
@@ -526,7 +512,7 @@ const t = getTranslations(currentLocale);
 
         <div class="flex items-center space-x-6 text-sm">
           <a
-            href={getLocalizedPath('/privacy')}
+            href={getLocalizedPath("/privacy")}
             class="text-gray-400 hover:text-white transition-colors duration-300 relative group"
           >
             {t.footer.policies.privacy}
@@ -535,7 +521,7 @@ const t = getTranslations(currentLocale);
             ></span>
           </a>
           <a
-            href={getLocalizedPath('/terms')}
+            href={getLocalizedPath("/terms")}
             class="text-gray-400 hover:text-white transition-colors duration-300 relative group"
           >
             {t.footer.policies.terms}
@@ -544,7 +530,7 @@ const t = getTranslations(currentLocale);
             ></span>
           </a>
           <a
-            href={getLocalizedPath('/cookies')}
+            href={getLocalizedPath("/cookies")}
             class="text-gray-400 hover:text-white transition-colors duration-300 relative group"
           >
             {t.footer.policies.cookies}

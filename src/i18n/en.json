@@ -16,7 +16,7 @@
     "scroll_indicator": "Scroll to explore"
   },
   "benefits": {
-      "title": "Why choose Daybreak Studio?",
+      "title": "Why choose me?",
       "subtitle": "We combine exceptional design with advanced technical development to create digital experiences that drive your business growth.",
       "items": [
         {
@@ -134,7 +134,7 @@
     "cta_primary": "Start Project",
     "cta_secondary": "View Pricing",
     "contact_info": {
-      "email": "hello@daybreakstudio.com",
+      "email": "hello@xaviergonzalez.com",
       "phone": "+34 123 456 789",
       "response_time": "Response in 24h"
     }
@@ -149,7 +149,7 @@
       "privacy_note": "No spam, unsubscribe anytime. We respect your privacy."
     },
     "studio": {
-      "name": "Daybreak Studio",
+      "name": "Xavier González",
       "description": "A design and technology studio where creativity meets innovation. We craft digital experiences that inspire, engage, and transform businesses.",
       "availability": "Available for projects",
       "contact_direct": "Direct Contact",
@@ -180,13 +180,13 @@
       "get_quote": "Get Quote"
     },
     "studioInfo": {
-      "title": "Daybreak Studio",
+      "title": "Xavier González",
       "description": "We are a creative studio specialized in web design and development. We create exceptional digital experiences that connect brands with their audiences and generate measurable results.",
       "email": "Email",
       "phone": "Phone"
     },
     "back_to_top": "Back to top",
-    "copyright": "© 2025 Daybreak Studio. All rights reserved.",
+    "copyright": "© 2025 Xavier González. All rights reserved.",
     "policies": {
       "privacy": "Privacy Policy",
       "terms": "Terms of Service",
@@ -202,8 +202,49 @@
     "menu": "Menu",
     "language": "Language"
   },
+  "contact": {
+    "title": "Let's Talk",
+    "subtitle": "Have a project in mind? I'd love to hear your ideas and help bring them to life.",
+    "form": {
+      "name": "Full name",
+      "email": "Email address",
+      "company": "Company (optional)",
+      "subject": "Subject",
+      "message": "Tell me about your project",
+      "budget": "Estimated budget",
+      "budget_options": {
+        "small": "Less than €5,000",
+        "medium": "€5,000 - €15,000",
+        "large": "€15,000 - €30,000",
+        "enterprise": "More than €30,000"
+      },
+      "timeline": "Desired timeline",
+      "timeline_options": {
+        "asap": "As soon as possible",
+        "month": "Within the next month",
+        "quarter": "Within the next 3 months",
+        "flexible": "Flexible"
+      },
+      "submit": "Send message",
+      "sending": "Sending...",
+      "success": "Message sent! I'll get back to you soon.",
+      "error": "Error sending. Please try again."
+    },
+    "info": {
+      "title": "Contact information",
+      "email": "hello@xaviergonzalez.com",
+      "phone": "+34 123 456 789",
+      "location": "Madrid, Spain",
+      "response_time": "I respond within 24 hours"
+    },
+    "cta": {
+      "title": "Ready to get started?",
+      "subtitle": "Let's transform your idea into an exceptional digital experience.",
+      "button": "Start project"
+    }
+  },
   "meta": {
-    "title": "Daybreak Studio - Web Development that Converts | Professional Websites",
+    "title": "Xavier González - Web Development that Converts | Professional Websites",
     "description": "Design and web development studio specialized in creating digital experiences that convert visitors into customers."
   }
 }
